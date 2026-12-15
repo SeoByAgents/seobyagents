@@ -1,4 +1,6 @@
 # SeoByAgents client
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-seobyagents-seobyagents-1fe70870/badge.svg)](https://www.tensorblock.co/mcp/servers/github-seobyagents-seobyagents-1fe70870)
+
 
 SeoByAgents gives AI agents SEO tools over MCP and REST: Google Search Console, keyword and SERP data, rank checks, AI visibility checks, listicle hunting and backlinks. Each paid call is charged in US dollars from a prepaid wallet, and every reply says what it cost and what is left.
 
