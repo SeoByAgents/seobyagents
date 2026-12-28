@@ -5,34 +5,16 @@
     "email": "info@seobyagents.com"
   },
   "metadata": {
-    "description": "SeoByAgents for Claude Code: the MCP server and seven SEO skills."
+    "description": "SeoByAgents for Claude Code: the MCP server with browser sign-in and six SEO skills."
   },
   "plugins": [
     {
       "name": "seobyagents",
-      "source": "./",
-      "description": "SEO tools for AI agents: Search Console, keyword and SERP data, rank checks, AI visibility checks, listicle hunting and backlinks, priced per call in US dollars.",
+      "source": "./integrations/claude",
+      "description": "SEO tools for AI agents: Search Console, keyword and SERP data, rank checks, AI visibility checks and listicle hunting, priced per call in US dollars.",
       "version": "0.1.0",
       "homepage": "https://seobyagents.com",
       "license": "MIT",
-      "mcpServers": {
-        "seobyagents": {
-          "type": "http",
-          "url": "https://seobyagents.com/mcp",
-          "headers": {
-            "Authorization": "Bearer ${SEOBYAGENTS_API_KEY}"
-          }
-        }
-      },
-      "skills": [
-        "./skills/seo-setup",
-        "./skills/search-console",
-        "./skills/keyword-plan",
-        "./skills/ai-visibility-audit",
-        "./skills/listicle-hunt",
-        "./skills/link-building",
-        "./skills/weekly-review"
-      ],
       "strict": false
     }
   ]

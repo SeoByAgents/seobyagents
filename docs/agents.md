@@ -2,7 +2,7 @@
 
 These integration files are prepared in this checkout. A manifest is not a
 marketplace listing, and successful public discovery is not an authenticated
-client test. See [launch readiness](launch-readiness.md) for verified status.
+client test.
 
 ## Claude and ChatGPT
 

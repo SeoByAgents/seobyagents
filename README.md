@@ -8,7 +8,7 @@ SeoByAgents gives AI agents SEO tools over MCP and REST: Google Search Console, 
 This repository holds what runs on your side:
 
 - `seobyagents`, a small command-line tool that makes a key and connects your agent.
-- A Claude Code plugin with the MCP server and seven skills.
+- A Claude Code plugin with the MCP server and six skills, plus a link-building skill.
 - `server.json` for the MCP registry.
 - Cursor and Grok plugin manifests, a Gemini CLI extension and a portable skill.
 - OAuth directory packages for Claude and ChatGPT, built from shared skills.
@@ -16,20 +16,6 @@ This repository holds what runs on your side:
 The server itself is not in this repository.
 
 ## Quick start
-
-From a source checkout:
-
-```sh
-git clone https://github.com/SeoByAgents/seobyagents.git
-cd seobyagents
-node bin/seobyagents.js init
-```
-
-No dependency installation is needed. Use `node bin/seobyagents.js whoami` to
-check your account from the checkout. The `npx` commands in this guide require
-the package to be published to npm; see [launch readiness](https://github.com/SeoByAgents/seobyagents/blob/main/docs/launch-readiness.md).
-
-Once the npm package is published:
 
 ```sh
 npx seobyagents init
@@ -94,25 +80,18 @@ The Claude app and ChatGPT connect without a key: add `https://seobyagents.com/m
 
 ## Claude Code plugin
 
-Run `npx seobyagents init --no-claude` first if you do not already have a saved key.
-In macOS or Linux, start Claude Code from a terminal with the saved key exported:
-
-```sh
-export SEOBYAGENTS_API_KEY="$(cat "$HOME/.config/seobyagents/key")"
-claude
-```
-
-Then run these commands inside Claude Code:
+Run these commands inside Claude Code:
 
 ```sh
 /plugin marketplace add seobyagents/seobyagents
 /plugin install seobyagents@seobyagents
 ```
 
-The plugin reads your key from the `SEOBYAGENTS_API_KEY` environment variable;
-it does not read the CLI's key file automatically. If Claude Code is already
-running, restart it from the terminal where you exported the variable. Keep the
-key private and out of committed configuration files. The plugin adds these skills:
+Then run `/mcp`, pick `seobyagents` and sign in through the browser. No key or
+environment variable is needed. If you used an earlier version of the plugin,
+`SEOBYAGENTS_API_KEY` is no longer read: sign in once instead.
+
+The plugin adds these skills:
 
 | Skill | What it does | Expected spend |
 | --- | --- | --- |
@@ -121,8 +100,12 @@ key private and out of committed configuration files. The plugin adds these skil
 | `keyword-plan` | Turns Search Console data and seed terms into a list of pages to write | about $0.30 |
 | `ai-visibility-audit` | Asks ChatGPT, Perplexity, Gemini and Claude about your category, then explains gaps | $1.26 |
 | `listicle-hunt` | Finds "best X" lists worth getting onto and drafts pitches | $1.60 |
-| `link-building` | Compares link profiles and buys links only after you approve the amount | about $0.40 before buying |
 | `weekly-review` | A short weekly report from data you already have | $0 |
+
+A seventh skill, `link-building`, buys backlinks after you approve the amount. The
+plugin leaves it out, because the sign-in connection has no buying tools. To use
+it, connect `https://seobyagents.com/mcp` with a key (see above) and install the
+skill from [`skills/link-building`](skills/link-building/SKILL.md).
 
 Every skill states its expected spend and when the agent must stop and ask you.
 
