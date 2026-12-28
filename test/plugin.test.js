@@ -39,30 +39,40 @@ function toolsSection(body) {
     return [...section.matchAll(/^- `([a-z_]+)`$/gm)].map((m) => m[1]);
 }
 
-test('the tool registry export has the 41 tools', () => {
+test('the tool registry export has the 42 tools', () => {
     assert.equal(registry.mcp_url, MCP_URL);
-    assert.equal(toolNames.size, 41);
+    assert.equal(toolNames.size, 42);
     assert.ok(toolNames.has('whoami'));
 });
 
-test('marketplace.json names the MCP server URL and the 7 skills', () => {
+test('the Claude Code plugin signs in through the browser and brings six skills', () => {
     const marketplace = json('.claude-plugin/marketplace.json');
     assert.equal(marketplace.name, 'seobyagents');
     assert.equal(marketplace.plugins.length, 1);
 
     const plugin = marketplace.plugins[0];
-    assert.equal(plugin.mcpServers.seobyagents.url, MCP_URL);
-    assert.equal(plugin.mcpServers.seobyagents.type, 'http');
-    assert.match(plugin.mcpServers.seobyagents.headers.Authorization, /^Bearer \$\{SEOBYAGENTS_API_KEY\}$/);
-    assert.deepEqual(plugin.skills, SKILLS.map((name) => `./skills/${name}`));
-    for (const path of plugin.skills) {
-        assert.ok(existsSync(join(ROOT, path, 'SKILL.md')), `${path}/SKILL.md`);
-    }
+    assert.equal(plugin.source, './integrations/claude');
+    assert.equal(plugin.mcpServers, undefined, 'the plugin folder has its own .mcp.json');
+    assert.ok(existsSync(join(ROOT, plugin.source, '.claude-plugin/plugin.json')));
+    assert.deepEqual(
+        readdirSync(join(ROOT, plugin.source, 'skills')).sort(),
+        SKILLS.filter((name) => name !== 'link-building').sort(),
+    );
     assert.deepEqual(readdirSync(join(ROOT, 'skills')).sort(), [...SKILLS].sort());
 });
 
-test('.mcp.json and server.json point at the same MCP URL', () => {
-    assert.equal(json('.mcp.json').mcpServers.seobyagents.url, MCP_URL);
+// An Authorization header with an unset variable gets a 401 and turns off Claude Code's sign-in.
+// /mcp answers without a key and never asks for one, so the sign-in needs /mcp/claude.
+test('Claude Code configs send no Authorization header and use the sign-in endpoint', () => {
+    for (const path of ['.mcp.json', 'integrations/claude/.mcp.json']) {
+        const server = json(path).mcpServers.seobyagents;
+        assert.equal(server.type, 'http', path);
+        assert.equal(server.url, `${MCP_URL}/claude`, path);
+        assert.equal(server.headers, undefined, path);
+    }
+});
+
+test('server.json points at the general MCP URL', () => {
     const server = json('server.json');
     assert.equal(server.name, 'com.seobyagents/seobyagents');
     assert.equal(server.remotes[0].type, 'streamable-http');
