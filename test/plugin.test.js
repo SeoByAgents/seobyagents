@@ -39,9 +39,9 @@ function toolsSection(body) {
     return [...section.matchAll(/^- `([a-z_]+)`$/gm)].map((m) => m[1]);
 }
 
-test('the tool registry export has the 41 tools', () => {
+test('the tool registry export has the 42 tools', () => {
     assert.equal(registry.mcp_url, MCP_URL);
-    assert.equal(toolNames.size, 41);
+    assert.equal(toolNames.size, 42);
     assert.ok(toolNames.has('whoami'));
 });
 

@@ -882,6 +882,34 @@
             }
         },
         {
+            "name": "site_snapshot",
+            "title": "Free site snapshot",
+            "description": "Returns a quick Google picture of any domain: estimated visits, ranked keywords by position band, monthly momentum, top keywords, and the biggest wins (keywords close to page one, with the visits they could bring). Use it first when no key is connected, or to size up a new site; use gsc_performance for the real numbers of a connected site. Free and works without a key, a few domains a day. United States, English. Traffic is a model estimate: say so.",
+            "kind": "read",
+            "area": "domains",
+            "price": "Free, 3 domains a day",
+            "built": true,
+            "listed_surfaces": true,
+            "rest": {
+                "method": "POST",
+                "path": "/api/sba/v1/site/snapshot"
+            },
+            "input_schema": {
+                "properties": {
+                    "domain": {
+                        "description": "A bare domain such as \"example.com\".",
+                        "minLength": 3,
+                        "maxLength": 255,
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "domain"
+                ]
+            }
+        },
+        {
             "name": "domain_overview",
             "title": "Domain overview",
             "description": "Returns estimated organic traffic, keyword counts by position band and top pages for any domain. Use it to size a site or a competitor; use gsc_performance for the human own site real numbers. Up to $0.044 per domain (provider cost × 1.28, never above the estimate). Traffic is a model estimate and can be off by 2x or more for small sites: say so.",
